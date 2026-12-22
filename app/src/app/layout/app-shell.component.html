@@ -1,4 +1,4 @@
-<a class="skip-link" href="#contenido" (click)="$event.preventDefault(); main.focus()">Saltar al contenido</a>
+<a class="skip-link" href="#contenido" (click)="$event.preventDefault(); main.focus()">{{ i18n.t('a11y.skip') }}</a>
 
 <app-sidebar
   [open]="menuOpen()"

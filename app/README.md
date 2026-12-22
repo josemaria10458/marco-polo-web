@@ -1,59 +1,42 @@
-# MarcoPolo
+# Marco Polo — SPA de restaurante
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.43.
+SPA responsive (Angular 20 + TypeScript + SCSS) según la especificación del proyecto. Todo el código está en [`app/`](app).
 
-## Development server
-
-To start a local development server, run:
+## Puesta en marcha
 
 ```bash
-ng serve
+cd app
+npm install
+npm start            # http://localhost:4200
+npm test             # unitarias (Jasmine/Karma, Chrome headless)
+npm run test:e2e     # E2E + accesibilidad (Playwright + axe, usa el Chrome instalado)
+npm run build        # producción en app/dist
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+> Requiere Node ≥ 20.19 / 22.12 / 24. Angular 20 se eligió por compatibilidad con Node 24.11.
+> En CI sin Chrome: `PW_CHANNEL=chromium npx playwright install chromium && npm run test:e2e`.
 
-## Code scaffolding
+## Estructura
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Ruta | Vista |
+|---|---|
+| `/` `/quienes-somos` `/carta` `/reservas` `/contacto` | Las cinco vistas del MVP |
+| `/aviso-legal` `/privacidad` `/cookies` | Marcadores de posición (texto pendiente de Legal/DPO) |
+| `**` | 404 propia, con menú y footer |
 
-```bash
-ng generate component component-name
-```
+`src/app/layout` (shell, sidebar, header, footer) · `pages/` · `shared/` (dish-card, formularios) · `core/` (config, datos, servicios, validadores).
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Qué cambiar con los datos reales del cliente
 
-```bash
-ng generate --help
-```
+- **Datos del establecimiento, horarios, turnos, límite de comensales, redes y URL de API:** [`core/restaurant.config.ts`](app/src/app/core/restaurant.config.ts).
+- **Carta:** [`core/menu.data.ts`](app/src/app/core/menu.data.ts) — carta oficial Nov-26 (cocina y barra), precios en **CLP**, con descripciones en es-CL/pt/en. La carta no declara alérgenos, por lo que se retiró esa sección del ejemplo.
+- **Idiomas:** selector ES/PT/EN en el menú lateral (por defecto español de Chile, se recuerda en `localStorage`). Textos de interfaz en [`core/translations.ts`](app/src/app/core/translations.ts).
+- **Identidad visual:** variables CSS en `src/styles.scss`, logo y hero en `public/`. Paleta y tipografías tomadas de la carta (Cousine, Original Surfer, Sedgwick Ave Display y Over the Rainbow, autoalojadas vía `@fontsource`; son las más parecidas a las de la carta, que no se pudieron identificar con certeza).
 
-## Building
+## Regla clave de reservas
 
-To build the project run:
+Una reserva solo se muestra como **confirmada** si la API responde con éxito y `status: "confirmed"`. Sin `apiBaseUrl` (estado actual), o ante cualquier otra respuesta, la UI muestra **solicitud pendiente**. Contrato esperado: `POST {apiBaseUrl}/reservations` → `{ "status": "confirmed" | "pending", "reference"?: string }`; `POST {apiBaseUrl}/messages`; `GET {apiBaseUrl}/menu` → `{ categories, dishes }`.
 
-```bash
-ng build
-```
+## Fuera del MVP
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Sistema real de reservas, envío de correos, disponibilidad, administración, pagos y contenido definitivo. Los textos legales y el tratamiento de datos personales deben revisarse con Legal y el Delegado de Protección de Datos antes de publicar.

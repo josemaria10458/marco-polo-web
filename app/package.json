@@ -29,6 +29,10 @@
     "@angular/forms": "^20.3.0",
     "@angular/platform-browser": "^20.3.0",
     "@angular/router": "^20.3.0",
+    "@fontsource/cousine": "^5.3.1",
+    "@fontsource/original-surfer": "^5.3.1",
+    "@fontsource/over-the-rainbow": "^5.3.1",
+    "@fontsource/sedgwick-ave-display": "^5.3.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"

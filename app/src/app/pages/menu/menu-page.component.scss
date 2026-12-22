@@ -19,7 +19,7 @@
   cursor: pointer;
 
   &:hover {
-    background: #f3e6e1;
+    background: var(--c-cream);
   }
 
   // Seleccionado: color + marca ✓ (no solo color).
@@ -33,23 +33,42 @@
   }
 }
 
-.legend__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: $space-2;
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+.filter--group {
+  margin-top: $space-5;
+  padding-bottom: $space-3;
+  border-bottom: 2px solid var(--c-cream);
+
+  + .filter {
+    margin-top: $space-3;
+  }
 }
 
-.legend__tag {
-  display: inline-block;
-  min-width: 2rem;
-  padding: 0.1rem 0.4rem;
-  margin-right: $space-1;
-  border: 1.5px solid var(--c-ink-soft);
-  border-radius: 0.35rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-align: center;
+.chip--group {
+  border-color: var(--c-blue);
+  color: var(--c-blue);
+
+  &:hover {
+    background: var(--c-cream);
+  }
+
+  &.is-active {
+    background: var(--c-blue);
+    color: #fff;
+  }
+}
+
+.cat-note {
+  max-width: $reading-max;
+  padding: $space-3 $space-4;
+  border-radius: $radius-sm;
+  background: var(--c-cream);
+  color: var(--c-ink);
+  font-size: 0.9rem;
+}
+
+.subgroup {
+  margin: $space-5 0 $space-3;
+  font-family: var(--font-brush);
+  color: var(--c-ink-soft);
+  font-size: 1.5rem;
 }

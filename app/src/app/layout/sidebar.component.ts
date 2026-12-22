@@ -1,16 +1,19 @@
-import { Component, ElementRef, input, output, viewChild } from '@angular/core';
+import { Component, ElementRef, inject, input, output, viewChild } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { I18nService } from '../core/i18n.service';
 import { RESTAURANT } from '../core/restaurant.config';
+import { LangSwitcherComponent } from './lang-switcher.component';
 
 interface NavItem {
   path: string;
+  /** Clave de traducción. */
   label: string;
   exact?: boolean;
 }
 
 @Component({
   selector: 'app-sidebar',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, LangSwitcherComponent],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss',
   host: {
@@ -26,13 +29,14 @@ export class SidebarComponent {
   readonly closeRequested = output<void>();
   readonly navigated = output<void>();
 
+  protected readonly i18n = inject(I18nService);
   protected readonly name = RESTAURANT.name;
   protected readonly items: NavItem[] = [
-    { path: '/', label: 'Inicio', exact: true },
-    { path: '/quienes-somos', label: 'Quiénes somos' },
-    { path: '/carta', label: 'Carta' },
-    { path: '/reservas', label: 'Reservas' },
-    { path: '/contacto', label: 'Contacto' },
+    { path: '/', label: 'nav.home', exact: true },
+    { path: '/quienes-somos', label: 'nav.about' },
+    { path: '/carta', label: 'nav.menu' },
+    { path: '/reservas', label: 'nav.reservations' },
+    { path: '/contacto', label: 'nav.contact' },
   ];
 
   private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
@@ -43,7 +47,9 @@ export class SidebarComponent {
   }
 
   focusFirst(): void {
-    this.focusables()[0]?.focus();
+    // Como panel modal, el foco inicial va al botón de cerrar (no al logotipo).
+    const close = this.panel().nativeElement.querySelector<HTMLElement>('.panel__close');
+    (close ?? this.focusables()[0])?.focus();
   }
 
   protected onKeydown(e: KeyboardEvent): void {

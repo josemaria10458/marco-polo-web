@@ -1,10 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { I18nService } from '../../core/i18n.service';
 import { BookingService, ReservationResult } from '../../core/booking.service';
 import { RESTAURANT } from '../../core/restaurant.config';
 import { notBlank, phoneValidator, reservationDate, toIsoDate } from '../../core/validators';
-import { errorMessage } from '../form-errors';
+import { errorMessage } from '../../core/form-errors';
 
 type Status = 'idle' | 'sending' | 'done' | 'error';
 
@@ -15,6 +16,7 @@ type Status = 'idle' | 'sending' | 'done' | 'error';
 })
 export class ReservationFormComponent {
   private readonly fb = inject(FormBuilder).nonNullable;
+  protected readonly i18n = inject(I18nService);
   private readonly booking = inject(BookingService);
 
   protected readonly cfg = RESTAURANT;
@@ -39,22 +41,24 @@ export class ReservationFormComponent {
   protected readonly summary = computed(() => {
     if (!this.submitted()) return [] as { id: string; text: string }[];
     return this.labels
-      .map(([key, label]) => ({ id: key, text: this.err(key, label) }))
+      .map(([key]) => ({ id: key, text: this.err(key) }))
       .filter((e): e is { id: string; text: string } => !!e.text);
   });
 
+  /** Clave de traducción de la etiqueta de cada campo. */
   private readonly labels: [string, string][] = [
-    ['name', 'Nombre'], ['email', 'Correo electrónico'], ['phone', 'Teléfono'],
-    ['date', 'Fecha'], ['time', 'Hora'], ['guests', 'Comensales'], ['notes', 'Observaciones'],
-    ['consent', 'Consentimiento'],
+    ['name', 'form.name'], ['email', 'form.email'], ['phone', 'form.phone'],
+    ['date', 'res.date'], ['time', 'res.time'], ['guests', 'res.guests'], ['notes', 'res.notes'],
+    ['consent', 'form.consentLabel'],
   ];
 
-  protected err(key: string, label: string): string | null {
+  protected err(key: string): string | null {
     const c = this.form.get(key);
     if (key === 'consent' && c?.errors && (c.touched || this.submitted())) {
-      return 'Consentimiento: debes aceptar la política de privacidad para enviar la solicitud.';
+      return this.i18n.t('res.consentErr');
     }
-    return errorMessage(c ?? null, label);
+    const label = this.i18n.t(this.labels.find(([k]) => k === key)?.[1] ?? key);
+    return errorMessage(c ?? null, label, (k, p) => this.i18n.t(k, p));
   }
 
   protected submit(): void {

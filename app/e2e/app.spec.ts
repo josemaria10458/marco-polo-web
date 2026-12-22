@@ -123,20 +123,57 @@ test.describe('Tablet y resoluciones habituales', () => {
 });
 
 test.describe('Carta', () => {
-  test('muestra categorías, precios en euros y alérgenos; filtra por categoría', async ({ page }) => {
+  test('muestra la carta real con precios en pesos chilenos y filtra por tipo y categoría', async ({ page }) => {
     await page.goto('/carta');
-    await expect(page.getByRole('heading', { level: 2, name: 'Entrantes' })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: 'Postres' })).toBeVisible();
-    await expect(page.locator('.dish__price').first()).toContainText('€');
-    await expect(page.getByRole('list', { name: /Alérgenos: .*Gluten/ }).first()).toBeAttached();
-    await expect(page.locator('.tag abbr').first()).toBeVisible(); // abreviatura visible, no solo color
-    await expect(page.getByText('Vegano').first()).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Platos fríos' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 3, name: 'Carpaccio salmón' })).toBeVisible();
+    await expect(page.locator('.dish__price').first()).toContainText(/^\$\d{1,3}(\.\d{3})*$/);
+    await expect(page.getByText('€')).toHaveCount(0);
+    await expect(page.getByText('$11.500').first()).toBeVisible();
 
-    const postres = page.getByRole('button', { name: 'Postres' });
-    await postres.click();
-    await expect(postres).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByRole('heading', { level: 2, name: 'Entrantes' })).toHaveCount(0);
-    await expect(page.getByRole('heading', { level: 2, name: 'Postres' })).toBeVisible();
+    await page.getByRole('button', { name: 'Barra', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 2, name: 'Platos fríos' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 2, name: 'Cocktails de autor' })).toBeVisible();
+
+    const dest = page.getByRole('button', { name: 'Destilados' });
+    await dest.click();
+    await expect(dest).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('heading', { level: 2, name: 'Cocktails de autor' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 3, name: 'Pisco', exact: true })).toBeVisible();
+  });
+});
+
+test.describe('Selector de idioma', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('por defecto español de Chile; cambia a portugués e inglés y lo recuerda', async ({ page }) => {
+    await page.goto('/carta');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es-CL');
+    const group = page.getByRole('group', { name: 'Seleccionar idioma' });
+    await expect(group.getByRole('button', { name: 'Español (Chile)' })).toHaveAttribute('aria-pressed', 'true');
+
+    await group.getByRole('button', { name: 'English' }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Menu');
+    await expect(page.getByRole('heading', { level: 2, name: 'Cold dishes' })).toBeVisible();
+    await expect(page).toHaveTitle(/Menu · Marco Polo/);
+    await expect(page.getByText('Smoked salmon, capers, parmesan.')).toBeVisible();
+    await expect(page.getByText('$11.500').first()).toBeVisible(); // los precios siguen en CLP
+
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+    await page.getByRole('group', { name: 'Select language' }).getByRole('button', { name: 'Português' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cardápio');
+    await expect(page.getByRole('heading', { level: 2, name: 'Pratos frios' })).toBeVisible();
+  });
+
+  test('en móvil el selector está dentro del menú', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Abrir menú' }).click();
+    await page.getByRole('button', { name: 'Português' }).click();
+    await expect(page.getByRole('button', { name: 'Fechar menu' }).first()).toBeVisible();
   });
 });
 
@@ -197,7 +234,7 @@ test.describe('Formulario de reservas', () => {
 test.describe('Formulario de contacto', () => {
   test('valida y confirma el envío', async ({ page }) => {
     await page.goto('/contacto');
-    await expect(page.getByText('Calle de Ejemplo').first()).toBeVisible();
+    await expect(page.getByText('Plaza de Armas').first()).toBeVisible();
     await page.getByRole('button', { name: 'Enviar mensaje' }).click();
     await expect(page.getByRole('alert').filter({ hasText: 'Revisa el formulario' })).toBeVisible();
 

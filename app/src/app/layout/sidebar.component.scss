@@ -54,11 +54,30 @@
   gap: $space-3;
 }
 
-.panel__brand {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--c-accent);
+.panel__logo {
+  display: block;
+  flex: 1 1 auto;
+  max-width: 13rem;
+  padding: $space-2 $space-3;
+  border-radius: $radius;
+  background: #fff;
+  line-height: 0;
+
+  &:focus-visible {
+    outline-color: var(--c-accent);
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.panel__lang {
+  display: block;
+  margin-top: auto;
+  padding-top: $space-4;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
 }
 
 .panel__close {

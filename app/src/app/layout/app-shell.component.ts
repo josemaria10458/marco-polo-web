@@ -3,6 +3,7 @@ import { Component, DestroyRef, ElementRef, HostListener, effect, inject, signal
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
+import { I18nService } from '../core/i18n.service';
 import { FooterComponent } from './footer.component';
 import { HeaderComponent } from './header.component';
 import { SidebarComponent } from './sidebar.component';
@@ -16,6 +17,7 @@ const DESKTOP_QUERY = '(min-width: 1024px)';
   styleUrl: './app-shell.component.scss',
 })
 export class AppShellComponent {
+  protected readonly i18n = inject(I18nService);
   private readonly doc = inject(DOCUMENT);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);

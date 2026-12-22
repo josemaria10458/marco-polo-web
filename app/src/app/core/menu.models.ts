@@ -1,29 +1,32 @@
-export type CategoryId = 'entrantes' | 'principales' | 'postres' | 'bebidas';
+import { I18nText } from './i18n.service';
 
-export type AllergenId =
-  | 'gluten' | 'lacteos' | 'huevo' | 'pescado' | 'marisco'
-  | 'frutos-secos' | 'soja' | 'sesamo' | 'apio' | 'sulfitos';
-
-export interface Allergen {
-  id: AllergenId;
-  label: string;
-  /** Abreviatura visible: la información no depende solo del color. */
-  short: string;
-}
+/** Carta de cocina o carta de barra. */
+export type MenuGroup = 'cocina' | 'barra';
 
 export interface Category {
-  id: CategoryId;
-  label: string;
+  id: string;
+  group: MenuGroup;
+  label: I18nText;
+  /** Aclaración que se muestra bajo el título de la categoría. */
+  note?: I18nText;
+}
+
+/** Precio alternativo del mismo plato (tamaño, formato, base…). */
+export interface DishVariant {
+  label: I18nText;
+  /** Precio en pesos chilenos (CLP). */
+  price: number;
 }
 
 export interface Dish {
   id: string;
-  name: string;
-  description: string;
-  /** Precio en euros. */
-  price: number;
-  category: CategoryId;
-  allergens: AllergenId[];
-  diet?: 'vegetariano' | 'vegano';
+  name: I18nText;
+  description?: I18nText;
+  /** Precio en pesos chilenos (CLP). Ausente si el plato usa `variants`. */
+  price?: number;
+  variants?: DishVariant[];
+  category: string;
+  /** Subtítulo dentro de la categoría (p. ej. "Pisco" dentro de Destilados). */
+  subgroup?: I18nText;
   featured?: boolean;
 }

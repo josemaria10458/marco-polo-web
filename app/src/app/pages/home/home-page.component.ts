@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, map, of, startWith } from 'rxjs';
+import { I18nService } from '../../core/i18n.service';
 import { MenuService } from '../../core/menu.service';
 import { RESTAURANT, mapsUrl } from '../../core/restaurant.config';
 import { DishCardComponent } from '../../shared/dish-card/dish-card.component';
@@ -13,6 +14,7 @@ import { DishCardComponent } from '../../shared/dish-card/dish-card.component';
   styleUrl: './home-page.component.scss',
 })
 export class HomePageComponent {
+  protected readonly i18n = inject(I18nService);
   protected readonly r = RESTAURANT;
   protected readonly maps = mapsUrl();
   protected readonly featured = toSignal(

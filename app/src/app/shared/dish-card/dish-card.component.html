@@ -1,29 +1,23 @@
 <article class="dish">
   <header class="dish__head">
-    <h3 class="dish__name">{{ dish().name }}</h3>
-    <p class="dish__price">{{ dish().price | currency: 'EUR' : 'symbol' : '1.2-2' : 'es' }}</p>
+    <h3 class="dish__name">{{ i18n.text(dish().name) }}</h3>
+    @if (dish().price !== undefined) {
+      <p class="dish__price">{{ i18n.clp(dish().price!) }}</p>
+    }
   </header>
-  <p class="dish__desc">{{ dish().description }}</p>
 
-  @if (dish().diet) {
-    <p class="dish__diet">
-      <span class="tag tag--diet">{{ dish().diet === 'vegano' ? '🌱 Vegano' : '🥬 Vegetariano' }}</span>
-    </p>
+  @if (dish().description; as d) {
+    <p class="dish__desc">{{ i18n.text(d) }}</p>
   }
 
-  <p class="dish__allergens">
-    <span class="dish__allergens-label">Alérgenos:</span>
-    @if (allergens().length) {
-      <ul class="tags" [attr.aria-label]="'Alérgenos: ' + allergenText()">
-        @for (a of allergens(); track a.id) {
-          <li class="tag" [title]="a.label">
-            <abbr [attr.title]="a.label" aria-hidden="true">{{ a.short }}</abbr>
-            <span class="visually-hidden">{{ a.label }}</span>
-          </li>
-        }
-      </ul>
-    } @else {
-      <span>ninguno declarado</span>
-    }
-  </p>
+  @if (dish().variants; as vs) {
+    <ul class="dish__variants">
+      @for (x of vs; track $index) {
+        <li>
+          <span>{{ i18n.text(x.label) }}</span>
+          <span class="dish__price">{{ i18n.clp(x.price) }}</span>
+        </li>
+      }
+    </ul>
+  }
 </article>

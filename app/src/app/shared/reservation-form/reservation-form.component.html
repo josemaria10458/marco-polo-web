@@ -1,29 +1,28 @@
 @if (status() === 'done' && result(); as res) {
   <div id="reserva-resultado" tabindex="-1" role="status" class="alert" [class.alert--success]="res.status === 'confirmed'" [class.alert--info]="res.status === 'pending'">
     @if (res.status === 'confirmed') {
-      <h2>Reserva confirmada</h2>
-      <p>Tu reserva ha quedado registrada@if (res.reference) { (referencia <strong>{{ res.reference }}</strong>)}. Te esperamos.</p>
+      <h2>{{ i18n.t('res.confirmedTitle') }}</h2>
+      <p>{{ i18n.t('res.confirmedBody') }}@if (res.reference) { ({{ i18n.t('res.reference') }} <strong>{{ res.reference }}</strong>)}. {{ i18n.t('res.confirmedEnd') }}</p>
     } @else {
-      <h2>Solicitud pendiente de confirmación</h2>
+      <h2>{{ i18n.t('res.pendingTitle') }}</h2>
       <p>
-        Hemos recibido tu solicitud, pero <strong>todavía no es una reserva confirmada</strong>.
-        El restaurante te la confirmará por correo o teléfono. Si necesitas confirmación inmediata,
-        llámanos al <a [href]="telHref">{{ cfg.phone }}</a>.
+        {{ i18n.t('res.pending1') }} <strong>{{ i18n.t('res.pending2') }}</strong>.
+        {{ i18n.t('res.pending3') }} <a [href]="telHref">{{ cfg.phone }}</a>.
       </p>
     }
-    <button type="button" class="btn btn--secondary" (click)="newRequest()">Hacer otra solicitud</button>
+    <button type="button" class="btn btn--secondary" (click)="newRequest()">{{ i18n.t('res.another') }}</button>
   </div>
 } @else {
   @if (status() === 'error') {
     <div id="reserva-resultado" tabindex="-1" role="alert" class="alert alert--error">
-      <h2>No hemos podido enviar tu solicitud</h2>
-      <p>Ha ocurrido un error de comunicación. Inténtalo de nuevo en unos minutos o llámanos al {{ cfg.phone }}.</p>
+      <h2>{{ i18n.t('res.errorTitle') }}</h2>
+      <p>{{ i18n.t('res.errorBody') }} {{ cfg.phone }}.</p>
     </div>
   }
 
   @if (summary().length) {
     <div id="reserva-errores" tabindex="-1" role="alert" class="alert alert--error">
-      <h2>Revisa el formulario</h2>
+      <h2>{{ i18n.t('form.review') }}</h2>
       <ul>
         @for (e of summary(); track e.id) {
           <li><a href="#" (click)="focusField($event, 'r-' + e.id)">{{ e.text }}</a></li>
@@ -32,84 +31,84 @@
     </div>
   }
 
-  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="form form--2col" aria-label="Solicitud de reserva">
-    <p class="field--full field__hint">Los campos marcados con <span class="req" aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> son obligatorios.</p>
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="form form--2col" [attr.aria-label]="i18n.t('res.formAria')">
+    <p class="field--full field__hint">{{ i18n.t('form.required') }} <span class="req" aria-hidden="true">*</span><span class="visually-hidden">{{ i18n.t('form.requiredAsterisk') }}</span> {{ i18n.t('form.requiredEnd') }}</p>
 
     <div class="field">
-      <label for="r-name">Nombre <span class="req" aria-hidden="true">*</span></label>
+      <label for="r-name">{{ i18n.t('form.name') }} <span class="req" aria-hidden="true">*</span></label>
       <input id="r-name" type="text" formControlName="name" autocomplete="name" required
-        [attr.aria-invalid]="err('name','Nombre') ? 'true' : null" [attr.aria-describedby]="err('name','Nombre') ? 'r-name-err' : null" />
-      @if (err('name','Nombre'); as m) { <p class="field__error" id="r-name-err">{{ m }}</p> }
+        [attr.aria-invalid]="err('name') ? 'true' : null" [attr.aria-describedby]="err('name') ? 'r-name-err' : null" />
+      @if (err('name'); as m) { <p class="field__error" id="r-name-err">{{ m }}</p> }
     </div>
 
     <div class="field">
-      <label for="r-email">Correo electrónico <span class="req" aria-hidden="true">*</span></label>
+      <label for="r-email">{{ i18n.t('form.email') }} <span class="req" aria-hidden="true">*</span></label>
       <input id="r-email" type="email" formControlName="email" autocomplete="email" required
-        [attr.aria-invalid]="err('email','Correo electrónico') ? 'true' : null" [attr.aria-describedby]="err('email','Correo electrónico') ? 'r-email-err' : null" />
-      @if (err('email','Correo electrónico'); as m) { <p class="field__error" id="r-email-err">{{ m }}</p> }
+        [attr.aria-invalid]="err('email') ? 'true' : null" [attr.aria-describedby]="err('email') ? 'r-email-err' : null" />
+      @if (err('email'); as m) { <p class="field__error" id="r-email-err">{{ m }}</p> }
     </div>
 
     <div class="field">
-      <label for="r-phone">Teléfono <span class="req" aria-hidden="true">*</span></label>
+      <label for="r-phone">{{ i18n.t('form.phone') }} <span class="req" aria-hidden="true">*</span></label>
       <input id="r-phone" type="tel" formControlName="phone" autocomplete="tel" required
-        [attr.aria-invalid]="err('phone','Teléfono') ? 'true' : null" [attr.aria-describedby]="err('phone','Teléfono') ? 'r-phone-err' : null" />
-      @if (err('phone','Teléfono'); as m) { <p class="field__error" id="r-phone-err">{{ m }}</p> }
+        [attr.aria-invalid]="err('phone') ? 'true' : null" [attr.aria-describedby]="err('phone') ? 'r-phone-err' : null" />
+      @if (err('phone'); as m) { <p class="field__error" id="r-phone-err">{{ m }}</p> }
     </div>
 
     <div class="field">
-      <label for="r-guests">Comensales <span class="req" aria-hidden="true">*</span></label>
+      <label for="r-guests">{{ i18n.t('res.guests') }} <span class="req" aria-hidden="true">*</span></label>
       <input id="r-guests" type="number" inputmode="numeric" min="1" [max]="cfg.maxGuests" formControlName="guests" required
         aria-describedby="r-guests-hint"
-        [attr.aria-invalid]="err('guests','Comensales') ? 'true' : null" />
-      <span class="field__hint" id="r-guests-hint">Entre 1 y {{ cfg.maxGuests }}. Para grupos mayores, contacta con nosotros.</span>
-      @if (err('guests','Comensales'); as m) { <p class="field__error" id="r-guests-err">{{ m }}</p> }
+        [attr.aria-invalid]="err('guests') ? 'true' : null" />
+      <span class="field__hint" id="r-guests-hint">{{ i18n.t('res.guestsHint', { n: cfg.maxGuests }) }}</span>
+      @if (err('guests'); as m) { <p class="field__error" id="r-guests-err">{{ m }}</p> }
     </div>
 
     <div class="field">
-      <label for="r-date">Fecha <span class="req" aria-hidden="true">*</span></label>
+      <label for="r-date">{{ i18n.t('res.date') }} <span class="req" aria-hidden="true">*</span></label>
       <input id="r-date" type="date" formControlName="date" [min]="minDate" required aria-describedby="r-date-hint"
-        [attr.aria-invalid]="err('date','Fecha') ? 'true' : null" />
-      <span class="field__hint" id="r-date-hint">Cerramos los lunes.</span>
-      @if (err('date','Fecha'); as m) { <p class="field__error" id="r-date-err">{{ m }}</p> }
+        [attr.aria-invalid]="err('date') ? 'true' : null" />
+      <span class="field__hint" id="r-date-hint">{{ i18n.t('res.dateHint') }}</span>
+      @if (err('date'); as m) { <p class="field__error" id="r-date-err">{{ m }}</p> }
     </div>
 
     <div class="field">
-      <label for="r-time">Hora <span class="req" aria-hidden="true">*</span></label>
+      <label for="r-time">{{ i18n.t('res.time') }} <span class="req" aria-hidden="true">*</span></label>
       <select id="r-time" formControlName="time" required
-        [attr.aria-invalid]="err('time','Hora') ? 'true' : null">
-        <option value="">Selecciona una hora</option>
+        [attr.aria-invalid]="err('time') ? 'true' : null">
+        <option value="">{{ i18n.t('res.selectTime') }}</option>
         @for (t of cfg.timeSlots; track t) { <option [value]="t">{{ t }}</option> }
       </select>
-      @if (err('time','Hora'); as m) { <p class="field__error" id="r-time-err">{{ m }}</p> }
+      @if (err('time'); as m) { <p class="field__error" id="r-time-err">{{ m }}</p> }
     </div>
 
     <div class="field field--full">
-      <label for="r-notes">Observaciones (opcional)</label>
+      <label for="r-notes">{{ i18n.t('res.notesOptional') }}</label>
       <textarea id="r-notes" formControlName="notes" rows="4" aria-describedby="r-notes-hint"
-        [attr.aria-invalid]="err('notes','Observaciones') ? 'true' : null"></textarea>
-      <span class="field__hint" id="r-notes-hint">Alergias, intolerancias, celebraciones, trona… (máx. 500 caracteres)</span>
-      @if (err('notes','Observaciones'); as m) { <p class="field__error">{{ m }}</p> }
+        [attr.aria-invalid]="err('notes') ? 'true' : null"></textarea>
+      <span class="field__hint" id="r-notes-hint">{{ i18n.t('res.notesHint') }}</span>
+      @if (err('notes'); as m) { <p class="field__error">{{ m }}</p> }
     </div>
 
     <div class="field field--full">
       <div class="field field--check">
         <input id="r-consent" type="checkbox" formControlName="consent" required
-          [attr.aria-invalid]="err('consent','Consentimiento') ? 'true' : null"
-          [attr.aria-describedby]="err('consent','Consentimiento') ? 'r-consent-err' : null" />
+          [attr.aria-invalid]="err('consent') ? 'true' : null"
+          [attr.aria-describedby]="err('consent') ? 'r-consent-err' : null" />
         <label for="r-consent">
-          He leído y acepto la <a routerLink="/privacidad" target="_blank">política de privacidad<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
-          y consiento el tratamiento de mis datos para gestionar esta solicitud. <span class="req" aria-hidden="true">*</span>
+          {{ i18n.t('form.privacyPre') }} <a routerLink="/privacidad" target="_blank">{{ i18n.t('form.privacyLink') }}<span class="visually-hidden">{{ i18n.t('a11y.newTab') }}</span></a>
+          {{ i18n.t('res.consentText') }} <span class="req" aria-hidden="true">*</span>
         </label>
       </div>
-      @if (err('consent','Consentimiento'); as m) { <p class="field__error" id="r-consent-err">{{ m }}</p> }
+      @if (err('consent'); as m) { <p class="field__error" id="r-consent-err">{{ m }}</p> }
     </div>
 
     <div class="field--full">
       <button type="submit" class="btn btn--block" [disabled]="status() === 'sending'" [attr.aria-busy]="status() === 'sending'">
-        @if (status() === 'sending') { <span class="spinner" aria-hidden="true"></span> Enviando… } @else { Solicitar mesa }
+        @if (status() === 'sending') { <span class="spinner" aria-hidden="true"></span> {{ i18n.t('form.sending') }} } @else { {{ i18n.t('res.submit') }} }
       </button>
       <p class="field__hint" role="status">
-        @if (status() === 'sending') { Enviando tu solicitud, un momento por favor. }
+        @if (status() === 'sending') { {{ i18n.t('res.sendingStatus') }} }
       </p>
     </div>
   </form>

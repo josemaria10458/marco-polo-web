@@ -1,9 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { I18nService } from '../../core/i18n.service';
 import { BookingService } from '../../core/booking.service';
 import { notBlank } from '../../core/validators';
-import { errorMessage } from '../form-errors';
+import { errorMessage } from '../../core/form-errors';
 
 type Status = 'idle' | 'sending' | 'done' | 'error';
 
@@ -14,6 +15,7 @@ type Status = 'idle' | 'sending' | 'done' | 'error';
 })
 export class ContactFormComponent {
   private readonly fb = inject(FormBuilder).nonNullable;
+  protected readonly i18n = inject(I18nService);
   private readonly booking = inject(BookingService);
 
   protected readonly status = signal<Status>('idle');
@@ -27,22 +29,24 @@ export class ContactFormComponent {
     consent: [false, [Validators.requiredTrue]],
   });
 
+  /** Clave de traducción de la etiqueta de cada campo. */
   private readonly labels: [string, string][] = [
-    ['name', 'Nombre'], ['email', 'Correo electrónico'], ['subject', 'Asunto'], ['message', 'Mensaje'], ['consent', 'Consentimiento'],
+    ['name', 'form.name'], ['email', 'form.email'], ['subject', 'contact.subject'], ['message', 'contact.message'], ['consent', 'form.consentLabel'],
   ];
 
   protected readonly summary = computed(() =>
     this.submitted()
-      ? this.labels.map(([id, l]) => ({ id, text: this.err(id, l) })).filter((e): e is { id: string; text: string } => !!e.text)
+      ? this.labels.map(([id]) => ({ id, text: this.err(id) })).filter((e): e is { id: string; text: string } => !!e.text)
       : [],
   );
 
-  protected err(key: string, label: string): string | null {
+  protected err(key: string): string | null {
     const c = this.form.get(key);
     if (key === 'consent' && c?.errors && (c.touched || this.submitted())) {
-      return 'Consentimiento: debes aceptar la política de privacidad para enviar el mensaje.';
+      return this.i18n.t('contact.consentErr');
     }
-    return errorMessage(c ?? null, label);
+    const label = this.i18n.t(this.labels.find(([k]) => k === key)?.[1] ?? key);
+    return errorMessage(c ?? null, label, (k, p) => this.i18n.t(k, p));
   }
 
   protected submit(): void {

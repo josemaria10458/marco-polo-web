@@ -1,49 +1,50 @@
 <div class="page">
-  <h1>Carta</h1>
-  <p class="page__lead">Platos y bebidas de temporada. Precios en euros, IVA incluido. Si tienes alguna alergia o intolerancia, avisa a nuestro equipo.</p>
+  <h1>{{ i18n.t('menu.title') }}</h1>
+  <p class="page__lead">{{ i18n.t('menu.lead') }}</p>
 
   @switch (state().status) {
     @case ('loading') {
-      <p role="status"><span class="spinner" aria-hidden="true"></span> Cargando la carta…</p>
+      <p role="status"><span class="spinner" aria-hidden="true"></span> {{ i18n.t('menu.loading') }}</p>
     }
     @case ('error') {
       <div class="alert alert--error" role="alert">
-        <h2>No hemos podido cargar la carta</h2>
-        <p>Inténtalo de nuevo en unos instantes.</p>
-        <button type="button" class="btn" (click)="retry()">Reintentar</button>
+        <h2>{{ i18n.t('menu.errorTitle') }}</h2>
+        <p>{{ i18n.t('menu.errorBody') }}</p>
+        <button type="button" class="btn" (click)="retry()">{{ i18n.t('menu.retry') }}</button>
       </div>
     }
     @default {
-      <div class="filter" role="group" aria-label="Filtrar por categoría">
-        <button type="button" class="chip" [class.is-active]="selected() === 'todas'" [attr.aria-pressed]="selected() === 'todas'" (click)="select('todas')">Todas</button>
-        @for (c of state().data!.categories; track c.id) {
-          <button type="button" class="chip" [class.is-active]="selected() === c.id" [attr.aria-pressed]="selected() === c.id" (click)="select(c.id)">{{ c.label }}</button>
+      <div class="filter filter--group" role="group" [attr.aria-label]="i18n.t('menu.filterGroup')">
+        <button type="button" class="chip chip--group" [class.is-active]="group() === 'all'" [attr.aria-pressed]="group() === 'all'" (click)="selectGroup('all')">{{ i18n.t('menu.allGroups') }}</button>
+        <button type="button" class="chip chip--group" [class.is-active]="group() === 'cocina'" [attr.aria-pressed]="group() === 'cocina'" (click)="selectGroup('cocina')">{{ i18n.t('menu.group.cocina') }}</button>
+        <button type="button" class="chip chip--group" [class.is-active]="group() === 'barra'" [attr.aria-pressed]="group() === 'barra'" (click)="selectGroup('barra')">{{ i18n.t('menu.group.barra') }}</button>
+      </div>
+
+      <div class="filter" role="group" [attr.aria-label]="i18n.t('menu.filterCategory')">
+        <button type="button" class="chip" [class.is-active]="selected() === 'todas'" [attr.aria-pressed]="selected() === 'todas'" (click)="select('todas')">{{ i18n.t('menu.all') }}</button>
+        @for (c of visibleCategories(); track c.id) {
+          <button type="button" class="chip" [class.is-active]="selected() === c.id" [attr.aria-pressed]="selected() === c.id" (click)="select(c.id)">{{ i18n.text(c.label) }}</button>
         }
       </div>
 
       <p class="visually-hidden" role="status">
-        Mostrando {{ groups().length }} {{ groups().length === 1 ? 'categoría' : 'categorías' }}.
+        {{ groups().length === 1 ? i18n.t('menu.showing.one') : i18n.t('menu.showing.other', { n: groups().length }) }}
       </p>
 
       @for (g of groups(); track g.category.id) {
         <section class="section" [attr.aria-labelledby]="'cat-' + g.category.id">
-          <h2 [id]="'cat-' + g.category.id">{{ g.category.label }}</h2>
-          <div class="grid">
-            @for (d of g.dishes; track d.id) { <app-dish-card [dish]="d" /> }
-          </div>
+          <h2 [id]="'cat-' + g.category.id">{{ i18n.text(g.category.label) }}</h2>
+          @if (g.category.note; as n) { <p class="cat-note">{{ i18n.text(n) }}</p> }
+          @for (s of g.subgroups; track $index) {
+            @if (s.label; as sl) { <h3 class="subgroup">{{ i18n.text(sl) }}</h3> }
+            <div class="grid">
+              @for (d of s.dishes; track d.id) { <app-dish-card [dish]="d" /> }
+            </div>
+          }
         </section>
       } @empty {
-        <p>No hay platos en esta categoría.</p>
+        <p>{{ i18n.t('menu.empty') }}</p>
       }
-
-      <section class="section legend card" aria-labelledby="leyenda">
-        <h2 id="leyenda">Leyenda de alérgenos</h2>
-        <ul class="legend__list">
-          @for (a of allergens; track a.id) {
-            <li><span class="legend__tag" aria-hidden="true">{{ a.short }}</span> {{ a.label }}</li>
-          }
-        </ul>
-      </section>
     }
   }
 </div>

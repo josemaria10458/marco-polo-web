@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, of, delay } from 'rxjs';
-import { ALLERGENS, CATEGORIES, DISHES } from './menu.data';
-import { Allergen, Category, Dish } from './menu.models';
+import { CATEGORIES, DISHES } from './menu.data';
+import { Category, Dish } from './menu.models';
 import { RESTAURANT } from './restaurant.config';
 
 export interface MenuData {
@@ -13,9 +13,8 @@ export interface MenuData {
 @Injectable({ providedIn: 'root' })
 export class MenuService {
   private readonly http = inject(HttpClient);
-  readonly allergens: Allergen[] = ALLERGENS;
 
-  /** Carta desde la API REST si existe; si no, datos configurables locales. */
+  /** Carta desde la API REST si existe; si no, la carta local (precios en CLP). */
   getMenu(): Observable<MenuData> {
     if (RESTAURANT.apiBaseUrl) {
       return this.http.get<MenuData>(`${RESTAURANT.apiBaseUrl}/menu`);

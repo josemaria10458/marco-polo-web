@@ -1,47 +1,48 @@
 <section class="hero" aria-labelledby="hero-title">
   <img class="hero__img" src="hero.svg" alt="" width="1200" height="600" fetchpriority="high" />
   <div class="hero__content">
-    <p class="hero__eyebrow">Restaurante</p>
+    <p class="hero__eyebrow">{{ i18n.t('home.eyebrow') }}</p>
     <h1 id="hero-title">{{ r.name }}</h1>
-    <p class="hero__text">{{ r.tagline }}. Producto de temporada, especias de ruta y mesa para compartir.</p>
+    <p class="hero__tagline">{{ i18n.t(r.tagline) }}</p>
+    <p class="hero__text">{{ i18n.t('home.heroText') }}</p>
     <div class="hero__actions">
-      <a class="btn" routerLink="/carta">Ver carta</a>
-      <a class="btn btn--secondary hero__alt" routerLink="/reservas">Reservar mesa</a>
+      <a class="btn hero__main" routerLink="/carta">{{ i18n.t('home.seeMenu') }}</a>
+      <a class="btn btn--secondary hero__alt" routerLink="/reservas">{{ i18n.t('home.book') }}</a>
     </div>
   </div>
 </section>
 
 <div class="page">
   <section aria-labelledby="destacados">
-    <h2 id="destacados">Nuestras especialidades</h2>
-    <p class="page__lead">Una selección de los platos que mejor cuentan nuestra cocina.</p>
+    <h2 id="destacados">{{ i18n.t('home.specialties') }}</h2>
+    <p class="page__lead">{{ i18n.t('home.specialtiesLead') }}</p>
 
     @switch (featured().state) {
-      @case ('loading') { <p role="status"><span class="spinner" aria-hidden="true"></span> Cargando especialidades…</p> }
+      @case ('loading') { <p role="status"><span class="spinner" aria-hidden="true"></span> {{ i18n.t('home.loading') }}</p> }
       @case ('error') {
-        <div class="alert alert--error" role="alert"><p>No hemos podido cargar las especialidades. Consulta la <a routerLink="/carta">carta completa</a>.</p></div>
+        <div class="alert alert--error" role="alert"><p>{{ i18n.t('home.error') }} <a routerLink="/carta">{{ i18n.t('home.errorLink') }}</a>.</p></div>
       }
       @default {
         <div class="grid grid--3">
           @for (d of featured().dishes; track d.id) { <app-dish-card [dish]="d" /> }
         </div>
-        <p class="more"><a class="btn btn--secondary" routerLink="/carta">Ver toda la carta</a></p>
+        <p class="more"><a class="btn btn--secondary" routerLink="/carta">{{ i18n.t('home.seeAll') }}</a></p>
       }
     }
   </section>
 
   <section class="section grid" aria-labelledby="info">
-    <h2 id="info" class="visually-hidden">Horarios y ubicación</h2>
+    <h2 id="info" class="visually-hidden">{{ i18n.t('home.infoHidden') }}</h2>
     <div class="card">
-      <h3>Horarios</h3>
+      <h3>{{ i18n.t('home.hours') }}</h3>
       <ul class="list">
-        @for (h of r.hours; track h.days) { <li><strong>{{ h.days }}:</strong> {{ h.hours }}</li> }
+        @for (h of r.hours; track h.days) { <li><strong>{{ i18n.t(h.days) }}:</strong> {{ i18n.t(h.hours) }}</li> }
       </ul>
     </div>
     <div class="card">
-      <h3>Dónde estamos</h3>
+      <h3>{{ i18n.t('home.where') }}</h3>
       <address>{{ r.address.street }}<br />{{ r.address.city }}</address>
-      <p><a [href]="maps" target="_blank" rel="noopener noreferrer">Ver en el mapa<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></p>
+      <p><a [href]="maps" target="_blank" rel="noopener noreferrer">{{ i18n.t('home.seeMap') }}<span class="visually-hidden">{{ i18n.t('a11y.newTab') }}</span></a></p>
     </div>
   </section>
 </div>

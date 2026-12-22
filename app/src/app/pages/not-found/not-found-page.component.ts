@@ -1,16 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { I18nService } from '../../core/i18n.service';
 
 @Component({
   selector: 'app-not-found-page',
   imports: [RouterLink],
   template: `
     <div class="page">
-      <h1>Página no encontrada</h1>
-      <p class="page__lead">La dirección que buscas no existe o ha cambiado de sitio.</p>
+      <h1>{{ i18n.t('nf.title') }}</h1>
+      <p class="page__lead">{{ i18n.t('nf.lead') }}</p>
       <p>
-        <a class="btn" routerLink="/">Volver al inicio</a>
-        <a class="btn btn--secondary" routerLink="/carta">Ver la carta</a>
+        <a class="btn" routerLink="/">{{ i18n.t('nf.home') }}</a>
+        <a class="btn btn--secondary" routerLink="/carta">{{ i18n.t('nf.menu') }}</a>
       </p>
     </div>
   `,
@@ -18,4 +19,6 @@ import { RouterLink } from '@angular/router';
     a + a { margin-left: 0.75rem; }
   `,
 })
-export class NotFoundPageComponent {}
+export class NotFoundPageComponent {
+  protected readonly i18n = inject(I18nService);
+}

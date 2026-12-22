@@ -1,30 +1,30 @@
 <div class="page">
-  <h1>Quiénes somos</h1>
-  <p class="page__lead">{{ name }} nace del deseo de viajar a través del plato.</p>
+  <h1>{{ i18n.t('about.title') }}</h1>
+  <p class="page__lead">{{ i18n.t('about.lead', { name }) }}</p>
 
   <section class="section prose" aria-labelledby="historia">
-    <h2 id="historia">Nuestra historia</h2>
-    <p>Abrimos nuestras puertas con una idea sencilla: reunir en una misma cocina los sabores del Mediterráneo y las especias que durante siglos recorrieron la Ruta de la Seda. Desde entonces, cada temporada reinterpretamos recetas de viaje con técnica actual y producto cercano.</p>
-    <p>Un local acogedor, una cocina abierta a la sala y un equipo que disfruta tanto cocinando como recibiendo.</p>
+    <h2 id="historia">{{ i18n.t('about.history') }}</h2>
+    <p>{{ i18n.t('about.history1') }}</p>
+    <p>{{ i18n.t('about.history2') }}</p>
   </section>
 
   <section class="section" aria-labelledby="filosofia">
-    <h2 id="filosofia">Filosofía y valores</h2>
+    <h2 id="filosofia">{{ i18n.t('about.values') }}</h2>
     <div class="grid grid--3">
-      @for (v of values; track v.t) {
-        <article class="card"><h3>{{ v.t }}</h3><p>{{ v.d }}</p></article>
+      @for (v of values; track v) {
+        <article class="card"><h3>{{ i18n.t(v + '.t') }}</h3><p>{{ i18n.t(v + '.d') }}</p></article>
       }
     </div>
   </section>
 
   <section class="section" aria-labelledby="equipo">
-    <h2 id="equipo">El equipo</h2>
+    <h2 id="equipo">{{ i18n.t('about.team') }}</h2>
     <ul class="grid grid--3 team">
       @for (m of team; track $index) {
-        <li class="card"><strong>{{ m.n }}</strong><br />{{ m.r }}</li>
+        <li class="card"><strong>{{ i18n.t('about.teamName') }}</strong><br />{{ i18n.t(m) }}</li>
       }
     </ul>
   </section>
 
-  <p class="section"><a class="btn" routerLink="/reservas">Reservar mesa</a></p>
+  <p class="section"><a class="btn" routerLink="/reservas">{{ i18n.t('home.book') }}</a></p>
 </div>

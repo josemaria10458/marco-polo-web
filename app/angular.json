@@ -33,6 +33,11 @@
               }
             ],
             "styles": [
+              "node_modules/@fontsource/cousine/latin-400.css",
+              "node_modules/@fontsource/cousine/latin-700.css",
+              "node_modules/@fontsource/original-surfer/latin-400.css",
+              "node_modules/@fontsource/sedgwick-ave-display/latin-400.css",
+              "node_modules/@fontsource/over-the-rainbow/latin-400.css",
               "src/styles.scss"
             ],
             "stylePreprocessorOptions": {
@@ -96,6 +101,11 @@
               }
             ],
             "styles": [
+              "node_modules/@fontsource/cousine/latin-400.css",
+              "node_modules/@fontsource/cousine/latin-700.css",
+              "node_modules/@fontsource/original-surfer/latin-400.css",
+              "node_modules/@fontsource/sedgwick-ave-display/latin-400.css",
+              "node_modules/@fontsource/over-the-rainbow/latin-400.css",
               "src/styles.scss"
             ],
             "stylePreprocessorOptions": {

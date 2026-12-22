@@ -1,15 +1,18 @@
 /**
- * Datos del establecimiento. CONTENIDO DE EJEMPLO: sustituir por los datos
- * definitivos del cliente (nombre comercial, dirección, horarios, canales…).
+ * Datos del establecimiento. PENDIENTE DE VALIDAR con el cliente: dirección exacta,
+ * teléfono, correo y horarios (los actuales son provisionales). Instagram y la ubicación
+ * en Plaza de Armas proceden de la carta oficial.
  */
 export interface OpeningHours {
+  /** Clave de traducción del día o tramo (p. ej. 'days.mon'). */
   days: string;
+  /** Horario ('13:30–16:00 / 20:30–23:30') o clave de traducción ('hours.closed'). */
   hours: string;
 }
 
 export interface RestaurantConfig {
   name: string;
-  tagline: string;
+  tagline: string; // clave de traducción
   address: { street: string; city: string };
   phone: string;
   email: string;
@@ -28,22 +31,21 @@ export interface RestaurantConfig {
 
 export const RESTAURANT: RestaurantConfig = {
   name: 'Marco Polo',
-  tagline: 'Cocina de ruta: sabores del Mediterráneo y de la Ruta de la Seda',
-  address: { street: 'Calle de Ejemplo, 12', city: '28000 Madrid' },
-  phone: '+34 910 000 000',
+  tagline: 'brand.tagline',
+  address: { street: 'Plaza de Armas', city: 'Santiago, Chile' },
+  phone: '+56 2 0000 0000',
   email: 'reservas@marcopolo.example',
   hours: [
-    { days: 'Martes a viernes', hours: '13:30–16:00 y 20:30–23:30' },
-    { days: 'Sábados y domingos', hours: '13:00–16:30 y 20:00–00:00' },
-    { days: 'Lunes', hours: 'Cerrado' },
+    { days: 'days.tueFri', hours: '13:30–16:00 / 20:30–23:30' },
+    { days: 'days.satSun', hours: '13:00–16:30 / 20:00–00:00' },
+    { days: 'days.mon', hours: 'hours.closed' },
   ],
   closedWeekdays: [1],
   timeSlots: ['13:30', '14:00', '14:30', '15:00', '20:30', '21:00', '21:30', '22:00'],
   maxGuests: 12,
   maxAdvanceDays: 90,
   social: [
-    { label: 'Instagram', url: 'https://www.instagram.com/' },
-    { label: 'Facebook', url: 'https://www.facebook.com/' },
+    { label: 'Instagram', url: 'https://www.instagram.com/marcopolo_chile/' },
   ],
   apiBaseUrl: null,
 };

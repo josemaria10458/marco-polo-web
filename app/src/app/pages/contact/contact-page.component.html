@@ -1,24 +1,24 @@
 <div class="page">
-  <h1>Contacto</h1>
-  <p class="page__lead">Escríbenos o llámanos: estaremos encantados de atenderte.</p>
+  <h1>{{ i18n.t('contact.title') }}</h1>
+  <p class="page__lead">{{ i18n.t('contact.lead') }}</p>
 
   <div class="grid">
     <section class="card" aria-labelledby="datos">
-      <h2 id="datos">Datos de contacto</h2>
+      <h2 id="datos">{{ i18n.t('contact.data') }}</h2>
       <address>
-        <p><strong>Dirección:</strong><br />
-          <a [href]="maps" target="_blank" rel="noopener noreferrer">{{ r.address.street }}, {{ r.address.city }}<span class="visually-hidden"> (abrir en el mapa, se abre en una pestaña nueva)</span></a></p>
-        <p><strong>Teléfono:</strong><br /><a [href]="telHref">{{ r.phone }}</a></p>
-        <p><strong>Correo:</strong><br /><a [href]="'mailto:' + r.email">{{ r.email }}</a></p>
+        <p><strong>{{ i18n.t('contact.address') }}:</strong><br />
+          <a [href]="maps" target="_blank" rel="noopener noreferrer">{{ r.address.street }}, {{ r.address.city }}<span class="visually-hidden">{{ i18n.t('a11y.mapNewTab') }}</span></a></p>
+        <p><strong>{{ i18n.t('contact.phone') }}:</strong><br /><a [href]="telHref">{{ r.phone }}</a></p>
+        <p><strong>{{ i18n.t('contact.email') }}:</strong><br /><a [href]="'mailto:' + r.email">{{ r.email }}</a></p>
       </address>
-      <h3>Horarios</h3>
+      <h3>{{ i18n.t('contact.hours') }}</h3>
       <ul>
-        @for (h of r.hours; track h.days) { <li><strong>{{ h.days }}:</strong> {{ h.hours }}</li> }
+        @for (h of r.hours; track h.days) { <li><strong>{{ i18n.t(h.days) }}:</strong> {{ i18n.t(h.hours) }}</li> }
       </ul>
     </section>
 
     <section aria-labelledby="escribenos">
-      <h2 id="escribenos">Envíanos un mensaje</h2>
+      <h2 id="escribenos">{{ i18n.t('contact.write') }}</h2>
       <app-contact-form />
     </section>
   </div>

@@ -8,23 +8,25 @@
   class="panel"
   [attr.role]="overlay() ? 'dialog' : null"
   [attr.aria-modal]="overlay() ? 'true' : null"
-  [attr.aria-label]="overlay() ? 'Menú principal' : null"
+  [attr.aria-label]="overlay() ? i18n.t('nav.main') : null"
   [attr.inert]="hidden ? '' : null"
   (keydown)="onKeydown($event)"
 >
   <div class="panel__top">
-    <span class="panel__brand">{{ name }}</span>
+    <a routerLink="/" class="panel__logo" (click)="navigated.emit()">
+      <img src="logo.png" [alt]="name + ' · Desde 1959'" width="713" height="205" />
+    </a>
     @if (overlay()) {
       <button type="button" class="panel__close" (click)="closeRequested.emit()">
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" focusable="false">
           <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
         </svg>
-        <span class="visually-hidden">Cerrar menú</span>
+        <span class="visually-hidden">{{ i18n.t('nav.close') }}</span>
       </button>
     }
   </div>
 
-  <nav aria-label="Navegación principal">
+  <nav [attr.aria-label]="i18n.t('nav.mainNav')">
     <ul class="nav">
       @for (item of items; track item.path) {
         <li>
@@ -37,10 +39,12 @@
             [attr.aria-current]="rla.isActive ? 'page' : null"
             (click)="navigated.emit()"
           >
-            {{ item.label }}
+            {{ i18n.t(item.label) }}
           </a>
         </li>
       }
     </ul>
   </nav>
+
+  <app-lang-switcher class="panel__lang" />
 </div>

@@ -65,6 +65,27 @@
   }
 }
 
+.hero__tagline {
+  margin: 0 0 $space-3;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--c-accent);
+}
+
+// Botón principal sobre fondo azul: crema, para que contraste con el fondo.
+.hero__main {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: var(--c-dark);
+
+  &:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--c-dark);
+  }
+}
+
 .hero__alt {
   border-color: #fff;
   color: #fff;
@@ -72,7 +93,7 @@
 
   &:hover {
     background: #fff;
-    color: var(--c-primary);
+    color: var(--c-dark);
     border-color: #fff;
   }
 }

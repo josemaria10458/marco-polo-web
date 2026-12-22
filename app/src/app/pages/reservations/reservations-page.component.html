@@ -1,8 +1,8 @@
 <div class="page">
-  <h1>Reservas</h1>
-  <p class="page__lead">Solicita tu mesa indicando fecha, hora y número de comensales.</p>
+  <h1>{{ i18n.t('res.title') }}</h1>
+  <p class="page__lead">{{ i18n.t('res.lead') }}</p>
   <div class="alert alert--info" role="note">
-    <p>Una solicitud solo se considera <strong>confirmada</strong> cuando el restaurante la registra y te lo comunica.</p>
+    <p>{{ i18n.t('res.note1') }} <strong>{{ i18n.t('res.note2') }}</strong> {{ i18n.t('res.note3') }}</p>
   </div>
   <app-reservation-form />
 </div>
