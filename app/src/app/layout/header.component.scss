@@ -1,0 +1,44 @@
+@use 'variables' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  min-height: 3.5rem;
+  padding: $space-2 $space-4;
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border);
+
+  // En escritorio el menú es persistente: no hace falta botón.
+  @include from-desktop {
+    display: none;
+  }
+}
+
+.header__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: $target;
+  height: $target;
+  border: 2px solid var(--c-ink);
+  border-radius: $radius-sm;
+  background: transparent;
+  color: var(--c-ink);
+  cursor: pointer;
+}
+
+.header__brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: $target;
+  line-height: 0;
+
+  img {
+    height: 2.5rem;
+    width: auto;
+  }
+}

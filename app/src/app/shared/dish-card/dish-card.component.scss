@@ -1,0 +1,53 @@
+@use 'variables' as *;
+
+.dish {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-top: 4px solid var(--c-brand-red);
+  border-radius: $radius;
+  padding: $space-4 $space-5;
+}
+
+.dish__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: $space-4;
+}
+
+.dish__name {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.dish__price {
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--c-ink-soft);
+}
+
+.dish__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--c-ink-soft);
+}
+
+.dish__variants {
+  list-style: none;
+  margin: auto 0 0;
+  padding: $space-2 0 0;
+  display: grid;
+  gap: $space-1;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: $space-4;
+    border-bottom: 1px dotted var(--c-border);
+  }
+}

@@ -1,0 +1,50 @@
+@if (overlay() && open()) {
+  <div class="backdrop" (click)="closeRequested.emit()" aria-hidden="true"></div>
+}
+
+<div
+  #panel
+  id="menu-lateral"
+  class="panel"
+  [attr.role]="overlay() ? 'dialog' : null"
+  [attr.aria-modal]="overlay() ? 'true' : null"
+  [attr.aria-label]="overlay() ? i18n.t('nav.main') : null"
+  [attr.inert]="hidden ? '' : null"
+  (keydown)="onKeydown($event)"
+>
+  <div class="panel__top">
+    <a routerLink="/" class="panel__logo" (click)="navigated.emit()">
+      <img src="logo.png" [alt]="name + ' · Desde 1959'" width="713" height="205" />
+    </a>
+    @if (overlay()) {
+      <button type="button" class="panel__close" (click)="closeRequested.emit()">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" focusable="false">
+          <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+        </svg>
+        <span class="visually-hidden">{{ i18n.t('nav.close') }}</span>
+      </button>
+    }
+  </div>
+
+  <nav [attr.aria-label]="i18n.t('nav.mainNav')">
+    <ul class="nav">
+      @for (item of items; track item.path) {
+        <li>
+          <a
+            class="nav__link"
+            [routerLink]="item.path"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: !!item.exact }"
+            #rla="routerLinkActive"
+            [attr.aria-current]="rla.isActive ? 'page' : null"
+            (click)="navigated.emit()"
+          >
+            {{ i18n.t(item.label) }}
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <app-lang-switcher class="panel__lang" />
+</div>

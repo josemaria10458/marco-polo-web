@@ -1,0 +1,16 @@
+<a class="skip-link" href="#contenido" (click)="$event.preventDefault(); main.focus()">{{ i18n.t('a11y.skip') }}</a>
+
+<div class="shell__column">
+  <app-sidebar
+    [open]="menuOpen()"
+    [overlay]="!isDesktop()"
+    (closeRequested)="close()"
+    (navigated)="close(false)"
+  />
+
+  <app-header [menuOpen]="menuOpen()" (menuToggle)="toggle()" />
+  <main id="contenido" #main tabindex="-1" class="shell__main">
+    <router-outlet />
+  </main>
+  <app-footer />
+</div>

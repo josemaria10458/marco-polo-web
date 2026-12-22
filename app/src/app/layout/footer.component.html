@@ -1,0 +1,56 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <img class="footer__logo" src="logo.png" [alt]="r.name" width="713" height="205" loading="lazy" />
+      <p class="footer__tagline">{{ i18n.t(r.tagline) }}</p>
+    </div>
+
+    <section aria-labelledby="f-contacto">
+      <h2 id="f-contacto">{{ i18n.t('footer.contact') }}</h2>
+      <address>
+        <a [href]="maps" target="_blank" rel="noopener noreferrer">
+          {{ r.address.street }}, {{ r.address.city }}<span class="visually-hidden">{{ i18n.t('a11y.newTab') }}</span>
+        </a>
+        <br />
+        <a [href]="telHref">{{ r.phone }}</a>
+        <br />
+        <a [href]="'mailto:' + r.email">{{ r.email }}</a>
+      </address>
+    </section>
+
+    <section aria-labelledby="f-horario">
+      <h2 id="f-horario">{{ i18n.t('footer.hours') }}</h2>
+      <ul class="plain">
+        @for (h of r.hours; track h.days) {
+          <li><strong>{{ i18n.t(h.days) }}:</strong> {{ i18n.t(h.hours) }}</li>
+        }
+      </ul>
+    </section>
+
+    @if (r.social.length) {
+      <section aria-labelledby="f-redes">
+        <h2 id="f-redes">{{ i18n.t('footer.follow') }}</h2>
+        <ul class="plain">
+          @for (s of r.social; track s.label) {
+            <li>
+              <a [href]="s.url" target="_blank" rel="noopener noreferrer">
+                {{ s.label }}<span class="visually-hidden">{{ i18n.t('a11y.newTab') }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+
+  <div class="footer__legal">
+    <nav [attr.aria-label]="i18n.t('footer.legalNav')">
+      <ul class="plain inline">
+        <li><a routerLink="/aviso-legal">{{ i18n.t('footer.legal') }}</a></li>
+        <li><a routerLink="/privacidad">{{ i18n.t('footer.privacy') }}</a></li>
+        <li><a routerLink="/cookies">{{ i18n.t('footer.cookies') }}</a></li>
+      </ul>
+    </nav>
+    <p>© {{ year }} {{ r.name }}. {{ i18n.t('footer.rights') }}</p>
+  </div>
+</footer>

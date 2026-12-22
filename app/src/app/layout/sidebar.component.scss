@@ -1,0 +1,190 @@
+@use 'variables' as *;
+
+:host {
+  display: contents;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  width: $sidebar-width;
+  max-width: 85vw;
+  padding: $space-5 $space-4;
+  background: var(--c-dark);
+  color: var(--c-dark-ink);
+  overflow-y: auto;
+}
+
+// Escritorio: barra superior fija (sticky) con el menú en horizontal.
+:host(:not(.is-overlay)) .panel {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  flex-direction: row;
+  align-items: center;
+  gap: $space-5;
+  width: 100%;
+  max-width: none;
+  padding: $space-3 $space-6;
+  overflow: visible;
+  border-bottom: 1px solid rgb(255 255 255 / 0.15);
+}
+
+:host(:not(.is-overlay)) .panel__top {
+  flex: none;
+}
+
+:host(:not(.is-overlay)) .panel__logo {
+  max-width: 10rem;
+  padding: $space-1 $space-3;
+}
+
+:host(:not(.is-overlay)) nav {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+:host(:not(.is-overlay)) .nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-2;
+}
+
+:host(:not(.is-overlay)) .nav__link {
+  min-height: $target;
+  padding: $space-2 $space-3;
+  border-left: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: $radius-sm $radius-sm 0 0;
+
+  &.is-active {
+    border-left-color: transparent;
+    border-bottom-color: var(--c-accent);
+  }
+}
+
+:host(:not(.is-overlay)) .panel__lang {
+  flex: none;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  border-left: 1px solid rgb(255 255 255 / 0.25);
+  padding-left: $space-5;
+}
+
+:host(:not(.is-overlay)) .lang__label {
+  display: none;
+}
+
+// < 1024 px: panel superpuesto.
+:host(.is-overlay) .panel {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 50;
+  height: 100dvh;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+:host(.is-overlay.is-open) .panel {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.25s ease;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(0 0 0 / 0.6);
+}
+
+.panel__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.panel__logo {
+  display: block;
+  flex: 1 1 auto;
+  max-width: 13rem;
+  padding: $space-2 $space-3;
+  border-radius: $radius;
+  background: #fff;
+  line-height: 0;
+
+  &:focus-visible {
+    outline-color: var(--c-accent);
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.panel__lang {
+  display: block;
+  margin-top: auto;
+  padding-top: $space-4;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.panel__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: $target;
+  height: $target;
+  border: 2px solid var(--c-dark-ink);
+  border-radius: $radius-sm;
+  background: transparent;
+  color: var(--c-dark-ink);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline-color: var(--c-accent);
+  }
+}
+
+.nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: $space-1;
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  min-height: $target;
+  padding: $space-2 $space-4;
+  border-left: 4px solid transparent;
+  border-radius: $radius-sm;
+  color: var(--c-dark-ink);
+  font-size: 1.05rem;
+  text-decoration: none;
+
+  &:hover {
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+  }
+
+  &:focus-visible {
+    outline-color: var(--c-accent);
+  }
+
+  // Activo: fondo + borde + negrita (no depende solo del color).
+  &.is-active {
+    background: rgb(255 255 255 / 0.16);
+    border-left-color: var(--c-accent);
+    font-weight: 700;
+    color: #fff;
+  }
+}

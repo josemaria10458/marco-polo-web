@@ -1,0 +1,74 @@
+@use 'variables' as *;
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-top: $space-5;
+}
+
+.chip {
+  min-height: $target;
+  padding: $space-2 $space-4;
+  border: 2px solid var(--c-primary);
+  border-radius: 999px;
+  background: var(--c-surface);
+  color: var(--c-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--c-cream);
+  }
+
+  // Seleccionado: color + marca ✓ (no solo color).
+  &.is-active {
+    background: var(--c-primary);
+    color: var(--c-primary-ink);
+
+    &::before {
+      content: '✓ ';
+    }
+  }
+}
+
+.filter--group {
+  margin-top: $space-5;
+  padding-bottom: $space-3;
+  border-bottom: 2px solid var(--c-cream);
+
+  + .filter {
+    margin-top: $space-3;
+  }
+}
+
+.chip--group {
+  border-color: var(--c-blue);
+  color: var(--c-blue);
+
+  &:hover {
+    background: var(--c-cream);
+  }
+
+  &.is-active {
+    background: var(--c-blue);
+    color: #fff;
+  }
+}
+
+.cat-note {
+  max-width: $reading-max;
+  padding: $space-3 $space-4;
+  border-radius: $radius-sm;
+  background: var(--c-cream);
+  color: var(--c-ink);
+  font-size: 0.9rem;
+}
+
+.subgroup {
+  margin: $space-5 0 $space-3;
+  font-family: var(--font-brush);
+  color: var(--c-ink-soft);
+  font-size: 1.5rem;
+}

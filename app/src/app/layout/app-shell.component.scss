@@ -1,0 +1,37 @@
+@use 'variables' as *;
+
+:host {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.shell__column {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.shell__main {
+  flex: 1 0 auto;
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: $space-2;
+  left: $space-2;
+  z-index: 100;
+  padding: $space-3 $space-4;
+  background: var(--c-dark);
+  color: var(--c-dark-ink);
+  border-radius: $radius-sm;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}

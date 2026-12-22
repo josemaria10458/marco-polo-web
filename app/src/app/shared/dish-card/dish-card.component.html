@@ -1,0 +1,23 @@
+<article class="dish">
+  <header class="dish__head">
+    <h3 class="dish__name">{{ i18n.text(dish().name) }}</h3>
+    @if (dish().price !== undefined) {
+      <p class="dish__price">{{ i18n.clp(dish().price!) }}</p>
+    }
+  </header>
+
+  @if (dish().description; as d) {
+    <p class="dish__desc">{{ i18n.text(d) }}</p>
+  }
+
+  @if (dish().variants; as vs) {
+    <ul class="dish__variants">
+      @for (x of vs; track $index) {
+        <li>
+          <span>{{ i18n.text(x.label) }}</span>
+          <span class="dish__price">{{ i18n.clp(x.price) }}</span>
+        </li>
+      }
+    </ul>
+  }
+</article>
