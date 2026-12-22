@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, DestroyRef, ElementRef, HostListener, effect, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { NavigationEnd, NavigationStart, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { I18nService } from '../core/i18n.service';
 import { FooterComponent } from './footer.component';
@@ -47,6 +47,19 @@ export class AppShellComponent {
       this.doc.body.classList.toggle('no-scroll', this.menuOpen() && !this.isDesktop());
     });
     this.destroyRef.onDestroy(() => this.doc.body.classList.remove('no-scroll'));
+
+    // "Atrás" del navegador: siempre vuelve a la home, nunca a la página anterior.
+    // Se reemplaza la entrada del historial para no generar bucles.
+    this.router.events
+      .pipe(
+        filter((e): e is NavigationStart => e instanceof NavigationStart && e.navigationTrigger === 'popstate'),
+        takeUntilDestroyed(),
+      )
+      .subscribe((e) => {
+        if (new URL(e.url, 'http://localhost').pathname !== '/') {
+          void this.router.navigateByUrl('/', { replaceUrl: true });
+        }
+      });
 
     // Tras cada navegación: cerrar drawer, volver arriba y mover el foco al contenido.
     this.router.events

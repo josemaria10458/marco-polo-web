@@ -32,7 +32,6 @@ export class SidebarComponent {
   protected readonly i18n = inject(I18nService);
   protected readonly name = RESTAURANT.name;
   protected readonly items: NavItem[] = [
-    { path: '/', label: 'nav.home', exact: true },
     { path: '/quienes-somos', label: 'nav.about' },
     { path: '/carta', label: 'nav.menu' },
     { path: '/reservas', label: 'nav.reservations' },
