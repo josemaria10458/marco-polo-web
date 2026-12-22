@@ -32,10 +32,9 @@ jobs:
           cache: npm
           cache-dependency-path: app/package-lock.json
 
-      - name: Enable GitHub Pages
+      # Pages debe estar activado previamente en Settings > Pages > Source: "GitHub Actions".
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Install dependencies
         run: npm ci
