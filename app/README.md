@@ -16,6 +16,14 @@ npm run build        # producción en app/dist
 > Requiere Node ≥ 20.19 / 22.12 / 24. Angular 20 se eligió por compatibilidad con Node 24.11.
 > En CI sin Chrome: `PW_CHANNEL=chromium npx playwright install chromium && npm run test:e2e`.
 
+## Despliegue en GitHub Pages
+
+El workflow [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) se ejecuta en cada push a `main` (también se puede lanzar a mano desde la pestaña *Actions*): instala dependencias, compila con `--base-href /<nombre-del-repo>/`, copia `index.html` a `404.html` para que las rutas de la SPA funcionen al recargar y publica `app/dist/marco-polo/browser`.
+
+- URL resultante: `https://josemaria10458.github.io/marco-polo-web/`
+- La habilitación de Pages (*Source: GitHub Actions*) la hace el propio workflow mediante `actions/configure-pages`. Si el repositorio no lo permite, activarla a mano en *Settings → Pages → Source → GitHub Actions*.
+- Un *project site* no admite rutas en la raíz del dominio: si se cambia el nombre del repositorio, la URL y el base-href cambian automáticamente.
+
 ## Estructura
 
 | Ruta | Vista |
