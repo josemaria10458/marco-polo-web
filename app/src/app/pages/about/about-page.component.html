@@ -1,0 +1,30 @@
+<div class="page">
+  <h1>Quiénes somos</h1>
+  <p class="page__lead">{{ name }} nace del deseo de viajar a través del plato.</p>
+
+  <section class="section prose" aria-labelledby="historia">
+    <h2 id="historia">Nuestra historia</h2>
+    <p>Abrimos nuestras puertas con una idea sencilla: reunir en una misma cocina los sabores del Mediterráneo y las especias que durante siglos recorrieron la Ruta de la Seda. Desde entonces, cada temporada reinterpretamos recetas de viaje con técnica actual y producto cercano.</p>
+    <p>Un local acogedor, una cocina abierta a la sala y un equipo que disfruta tanto cocinando como recibiendo.</p>
+  </section>
+
+  <section class="section" aria-labelledby="filosofia">
+    <h2 id="filosofia">Filosofía y valores</h2>
+    <div class="grid grid--3">
+      @for (v of values; track v.t) {
+        <article class="card"><h3>{{ v.t }}</h3><p>{{ v.d }}</p></article>
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="equipo">
+    <h2 id="equipo">El equipo</h2>
+    <ul class="grid grid--3 team">
+      @for (m of team; track $index) {
+        <li class="card"><strong>{{ m.n }}</strong><br />{{ m.r }}</li>
+      }
+    </ul>
+  </section>
+
+  <p class="section"><a class="btn" routerLink="/reservas">Reservar mesa</a></p>
+</div>

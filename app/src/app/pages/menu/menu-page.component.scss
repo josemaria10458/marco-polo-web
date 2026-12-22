@@ -1,0 +1,55 @@
+@use 'variables' as *;
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-top: $space-5;
+}
+
+.chip {
+  min-height: $target;
+  padding: $space-2 $space-4;
+  border: 2px solid var(--c-primary);
+  border-radius: 999px;
+  background: var(--c-surface);
+  color: var(--c-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: #f3e6e1;
+  }
+
+  // Seleccionado: color + marca ✓ (no solo color).
+  &.is-active {
+    background: var(--c-primary);
+    color: var(--c-primary-ink);
+
+    &::before {
+      content: '✓ ';
+    }
+  }
+}
+
+.legend__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: $space-2;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+}
+
+.legend__tag {
+  display: inline-block;
+  min-width: 2rem;
+  padding: 0.1rem 0.4rem;
+  margin-right: $space-1;
+  border: 1.5px solid var(--c-ink-soft);
+  border-radius: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}

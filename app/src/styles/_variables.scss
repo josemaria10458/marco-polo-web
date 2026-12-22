@@ -1,0 +1,49 @@
+// Breakpoints (mobile-first)
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+
+// Layout
+$sidebar-width: 17.5rem;
+$content-max: 72rem;
+$reading-max: 46rem;
+
+// Spacing
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.5rem;
+$space-6: 2rem;
+$space-7: 3rem;
+$space-8: 4rem;
+
+// Radii / elevation
+$radius: 0.75rem;
+$radius-sm: 0.5rem;
+
+// Touch targets (WCAG 2.2: min 24px, recommended 44px)
+$target-min: 1.5rem;
+$target: 2.75rem;
+
+@mixin from-tablet {
+  @media (min-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin from-desktop {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
+
+@mixin below-desktop {
+  @media (max-width: #{$bp-desktop - 0.02px}) {
+    @content;
+  }
+}
+
+@mixin focus-ring($color: var(--c-focus)) {
+  outline: 3px solid $color;
+  outline-offset: 2px;
+}

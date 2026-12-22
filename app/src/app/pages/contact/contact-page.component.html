@@ -1,0 +1,25 @@
+<div class="page">
+  <h1>Contacto</h1>
+  <p class="page__lead">Escríbenos o llámanos: estaremos encantados de atenderte.</p>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="datos">
+      <h2 id="datos">Datos de contacto</h2>
+      <address>
+        <p><strong>Dirección:</strong><br />
+          <a [href]="maps" target="_blank" rel="noopener noreferrer">{{ r.address.street }}, {{ r.address.city }}<span class="visually-hidden"> (abrir en el mapa, se abre en una pestaña nueva)</span></a></p>
+        <p><strong>Teléfono:</strong><br /><a [href]="telHref">{{ r.phone }}</a></p>
+        <p><strong>Correo:</strong><br /><a [href]="'mailto:' + r.email">{{ r.email }}</a></p>
+      </address>
+      <h3>Horarios</h3>
+      <ul>
+        @for (h of r.hours; track h.days) { <li><strong>{{ h.days }}:</strong> {{ h.hours }}</li> }
+      </ul>
+    </section>
+
+    <section aria-labelledby="escribenos">
+      <h2 id="escribenos">Envíanos un mensaje</h2>
+      <app-contact-form />
+    </section>
+  </div>
+</div>

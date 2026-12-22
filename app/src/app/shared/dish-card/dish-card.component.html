@@ -1,0 +1,29 @@
+<article class="dish">
+  <header class="dish__head">
+    <h3 class="dish__name">{{ dish().name }}</h3>
+    <p class="dish__price">{{ dish().price | currency: 'EUR' : 'symbol' : '1.2-2' : 'es' }}</p>
+  </header>
+  <p class="dish__desc">{{ dish().description }}</p>
+
+  @if (dish().diet) {
+    <p class="dish__diet">
+      <span class="tag tag--diet">{{ dish().diet === 'vegano' ? '🌱 Vegano' : '🥬 Vegetariano' }}</span>
+    </p>
+  }
+
+  <p class="dish__allergens">
+    <span class="dish__allergens-label">Alérgenos:</span>
+    @if (allergens().length) {
+      <ul class="tags" [attr.aria-label]="'Alérgenos: ' + allergenText()">
+        @for (a of allergens(); track a.id) {
+          <li class="tag" [title]="a.label">
+            <abbr [attr.title]="a.label" aria-hidden="true">{{ a.short }}</abbr>
+            <span class="visually-hidden">{{ a.label }}</span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <span>ninguno declarado</span>
+    }
+  </p>
+</article>

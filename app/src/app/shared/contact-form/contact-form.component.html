@@ -1,0 +1,66 @@
+@if (status() === 'done') {
+  <div id="contacto-resultado" tabindex="-1" role="status" class="alert alert--success">
+    <h3>Mensaje enviado</h3>
+    <p>Gracias por escribirnos. Te responderemos lo antes posible.</p>
+    <button type="button" class="btn btn--secondary" (click)="again()">Enviar otro mensaje</button>
+  </div>
+} @else {
+  @if (status() === 'error') {
+    <div id="contacto-resultado" tabindex="-1" role="alert" class="alert alert--error">
+      <h3>No se ha podido enviar el mensaje</h3>
+      <p>Ha ocurrido un error. Inténtalo de nuevo en unos minutos o escríbenos directamente por correo.</p>
+    </div>
+  }
+  @if (summary().length) {
+    <div id="contacto-errores" tabindex="-1" role="alert" class="alert alert--error">
+      <h3>Revisa el formulario</h3>
+      <ul>
+        @for (e of summary(); track e.id) { <li><a href="#" (click)="focusField($event, 'c-' + e.id)">{{ e.text }}</a></li> }
+      </ul>
+    </div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="form" aria-label="Formulario de contacto">
+    <p class="field__hint">Los campos marcados con <span class="req" aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> son obligatorios.</p>
+
+    <div class="field">
+      <label for="c-name">Nombre <span class="req" aria-hidden="true">*</span></label>
+      <input id="c-name" type="text" formControlName="name" autocomplete="name" required
+        [attr.aria-invalid]="err('name','Nombre') ? 'true' : null" [attr.aria-describedby]="err('name','Nombre') ? 'c-name-err' : null" />
+      @if (err('name','Nombre'); as m) { <p class="field__error" id="c-name-err">{{ m }}</p> }
+    </div>
+    <div class="field">
+      <label for="c-email">Correo electrónico <span class="req" aria-hidden="true">*</span></label>
+      <input id="c-email" type="email" formControlName="email" autocomplete="email" required
+        [attr.aria-invalid]="err('email','Correo electrónico') ? 'true' : null" [attr.aria-describedby]="err('email','Correo electrónico') ? 'c-email-err' : null" />
+      @if (err('email','Correo electrónico'); as m) { <p class="field__error" id="c-email-err">{{ m }}</p> }
+    </div>
+    <div class="field">
+      <label for="c-subject">Asunto <span class="req" aria-hidden="true">*</span></label>
+      <input id="c-subject" type="text" formControlName="subject" required
+        [attr.aria-invalid]="err('subject','Asunto') ? 'true' : null" [attr.aria-describedby]="err('subject','Asunto') ? 'c-subject-err' : null" />
+      @if (err('subject','Asunto'); as m) { <p class="field__error" id="c-subject-err">{{ m }}</p> }
+    </div>
+    <div class="field">
+      <label for="c-message">Mensaje <span class="req" aria-hidden="true">*</span></label>
+      <textarea id="c-message" formControlName="message" rows="6" required
+        [attr.aria-invalid]="err('message','Mensaje') ? 'true' : null" [attr.aria-describedby]="err('message','Mensaje') ? 'c-message-err' : null"></textarea>
+      @if (err('message','Mensaje'); as m) { <p class="field__error" id="c-message-err">{{ m }}</p> }
+    </div>
+    <div class="field">
+      <div class="field field--check">
+        <input id="c-consent" type="checkbox" formControlName="consent" required
+          [attr.aria-invalid]="err('consent','Consentimiento') ? 'true' : null" [attr.aria-describedby]="err('consent','Consentimiento') ? 'c-consent-err' : null" />
+        <label for="c-consent">
+          He leído y acepto la <a routerLink="/privacidad" target="_blank">política de privacidad<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>. <span class="req" aria-hidden="true">*</span>
+        </label>
+      </div>
+      @if (err('consent','Consentimiento'); as m) { <p class="field__error" id="c-consent-err">{{ m }}</p> }
+    </div>
+    <div>
+      <button type="submit" class="btn btn--block" [disabled]="status() === 'sending'" [attr.aria-busy]="status() === 'sending'">
+        @if (status() === 'sending') { <span class="spinner" aria-hidden="true"></span> Enviando… } @else { Enviar mensaje }
+      </button>
+    </div>
+  </form>
+}

@@ -1,0 +1,16 @@
+<a class="skip-link" href="#contenido" (click)="$event.preventDefault(); main.focus()">Saltar al contenido</a>
+
+<app-sidebar
+  [open]="menuOpen()"
+  [overlay]="!isDesktop()"
+  (closeRequested)="close()"
+  (navigated)="close(false)"
+/>
+
+<div class="shell__column">
+  <app-header [menuOpen]="menuOpen()" (menuToggle)="toggle()" />
+  <main id="contenido" #main tabindex="-1" class="shell__main">
+    <router-outlet />
+  </main>
+  <app-footer />
+</div>

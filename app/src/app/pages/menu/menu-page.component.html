@@ -1,0 +1,49 @@
+<div class="page">
+  <h1>Carta</h1>
+  <p class="page__lead">Platos y bebidas de temporada. Precios en euros, IVA incluido. Si tienes alguna alergia o intolerancia, avisa a nuestro equipo.</p>
+
+  @switch (state().status) {
+    @case ('loading') {
+      <p role="status"><span class="spinner" aria-hidden="true"></span> Cargando la carta…</p>
+    }
+    @case ('error') {
+      <div class="alert alert--error" role="alert">
+        <h2>No hemos podido cargar la carta</h2>
+        <p>Inténtalo de nuevo en unos instantes.</p>
+        <button type="button" class="btn" (click)="retry()">Reintentar</button>
+      </div>
+    }
+    @default {
+      <div class="filter" role="group" aria-label="Filtrar por categoría">
+        <button type="button" class="chip" [class.is-active]="selected() === 'todas'" [attr.aria-pressed]="selected() === 'todas'" (click)="select('todas')">Todas</button>
+        @for (c of state().data!.categories; track c.id) {
+          <button type="button" class="chip" [class.is-active]="selected() === c.id" [attr.aria-pressed]="selected() === c.id" (click)="select(c.id)">{{ c.label }}</button>
+        }
+      </div>
+
+      <p class="visually-hidden" role="status">
+        Mostrando {{ groups().length }} {{ groups().length === 1 ? 'categoría' : 'categorías' }}.
+      </p>
+
+      @for (g of groups(); track g.category.id) {
+        <section class="section" [attr.aria-labelledby]="'cat-' + g.category.id">
+          <h2 [id]="'cat-' + g.category.id">{{ g.category.label }}</h2>
+          <div class="grid">
+            @for (d of g.dishes; track d.id) { <app-dish-card [dish]="d" /> }
+          </div>
+        </section>
+      } @empty {
+        <p>No hay platos en esta categoría.</p>
+      }
+
+      <section class="section legend card" aria-labelledby="leyenda">
+        <h2 id="leyenda">Leyenda de alérgenos</h2>
+        <ul class="legend__list">
+          @for (a of allergens; track a.id) {
+            <li><span class="legend__tag" aria-hidden="true">{{ a.short }}</span> {{ a.label }}</li>
+          }
+        </ul>
+      </section>
+    }
+  }
+</div>
